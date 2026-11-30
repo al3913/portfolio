@@ -37,6 +37,7 @@ export default function ActionContactForm() {
   const [contact, setContact] = useState<Contact>(EMPTY_CONTACT);
   const [result, action, isPending] = useActionState(
     async (prevState: Result, formData: FormData): Promise<Result> => {
+      if (!checkInputs()) return result;
       setStatus("Sending...");
       await new Promise((r) => setTimeout(r, 2000));
       formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_KEY!);
@@ -92,6 +93,8 @@ export default function ActionContactForm() {
     setErrors((errors) => ({ ...errors, [field]: `` }))
     return true;
   }
+
+  const submitDisabled = !Object.values(errors).every((val) => val === "") || Object.values(contact).every((val) => val === "");
 
   const checkInputs = () => {
     let first = null;
@@ -162,7 +165,7 @@ export default function ActionContactForm() {
       <div className="flex items-center gap-3">
         <button
           className="bg-neutral-100 border border-neutral-500 rounded-2xl p-2 transition duration-500 motion-reduce:transition-none aria-disabled:opacity-40"
-          aria-disabled={isPending}
+          aria-disabled={isPending || submitDisabled}
           aria-busy={isPending || undefined}
           aria-label={isPending ? "Sending Message..." : "Send Message"}
         >
