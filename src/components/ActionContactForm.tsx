@@ -10,30 +10,72 @@ type Contact = {
   message: string;
 }
 
+type Result = {
+  status: "idle" | "error" | "success";
+  message: string;
+  errors: Contact;
+}
+
 const EMPTY_CONTACT: Contact = {
   name: "",
   email: "",
   message: "",
 }
 
+const INITIAL_RESULT: Result = {
+  status: "idle",
+  message: "",
+  errors: EMPTY_CONTACT
+}
+
 export default function ActionContactForm() {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
-  const inFlight = useRef(false);
   const inputToFocus = useRef<HTMLElement>(null);
-  const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
   const [errors, setErrors] = useState<Contact>(EMPTY_CONTACT);
   const [contact, setContact] = useState<Contact>(EMPTY_CONTACT);
+  const [result, action, isPending] = useActionState(
+    async (prevState: Result, formData: FormData): Promise<Result> => {
+      setStatus("Sending...");
+      await new Promise((r) => setTimeout(r, 2000));
+      formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_KEY!);
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        });
+
+        if (!response.ok) throw new Error(`Request failed ${response.status}`);
+
+        const data = await response.json();
+
+        if (data.success) {
+          setStatus("Message sent!");
+          return {
+            ...prevState,
+            status: "success",
+            message: "Message sent!"
+          }
+        }
+
+        throw new Error(data?.message ?? "Something went wrong");
+
+      }
+      catch (error) {
+        setStatus(error instanceof Error ? error.message : "Submission failed");
+        return {
+          ...prevState,
+          status: "error",
+          message: error instanceof Error ? error.message : "Submission failed"
+        };
+      }
+    }, INITIAL_RESULT);
 
   useEffect(() => {
     inputToFocus.current?.focus();
     inputToFocus.current = null;
   }, [errors])
-
-  const clearInputs = () => {
-    setContact(EMPTY_CONTACT);
-  }
 
   const validate = (field: keyof Contact, value: string): boolean => {
     if (!value.trim()) {
@@ -62,50 +104,6 @@ export default function ActionContactForm() {
     return first ? false : true;
   }
 
-  const handleSubmit = async (e: SubmitEvent) => {
-    e.preventDefault();
-    if (inFlight.current) {
-      return;
-    }
-
-    if (!checkInputs()) return;
-
-    const formData = new FormData(e.target);
-    formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_KEY!);
-
-    inFlight.current = true;
-    setPending(true);
-    setStatus("Sending...");
-    setTimeout(async () => {
-      try {
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          body: formData
-        });
-
-        if (!response.ok) throw new Error(`Request failed ${response.status}`);
-
-        const data = await response.json();
-
-        if (data.success) {
-          clearInputs();
-          setStatus("Message sent!");
-          return;
-        }
-
-        throw new Error(data?.message ?? "Something went wrong");
-
-      }
-      catch (error) {
-        setStatus(error instanceof Error ? error.message : "Submission failed");
-      }
-      finally {
-        inFlight.current = false;
-        setPending(false);
-      }
-    }, 2000);
-  };
-
   const handleChange = (inputName: keyof Contact, value: string) => {
     setStatus("");
     setContact((contact) => ({ ...contact, [inputName]: value }))
@@ -115,12 +113,12 @@ export default function ActionContactForm() {
   }
 
   const shared = {
-    disabled: pending,
+    disabled: isPending,
     required: true,
   };
 
   return (
-    <form ref={form} noValidate onSubmit={handleSubmit} className="flex flex-col self-stretch items-start gap-4 ">
+    <form ref={form} noValidate action={action} className="flex flex-col self-stretch items-start gap-4 ">
       <label className="w-full text-neutral-100">
         name
         <input
@@ -164,11 +162,11 @@ export default function ActionContactForm() {
       <div className="flex items-center gap-3">
         <button
           className="bg-neutral-100 border border-neutral-500 rounded-2xl p-2 transition duration-500 motion-reduce:transition-none aria-disabled:opacity-40"
-          aria-disabled={pending}
-          aria-busy={pending || undefined}
-          aria-label={pending ? "Sending Message..." : "Send Message"}
+          aria-disabled={isPending}
+          aria-busy={isPending || undefined}
+          aria-label={isPending ? "Sending Message..." : "Send Message"}
         >
-          <MorphIcon icon={pending ? Mail : Send} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />
+          <MorphIcon icon={isPending ? Mail : Send} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />
         </button>
         <span className="text-neutral-100 break-all" role="status" aria-atomic="true">{status}</span>
       </div>
