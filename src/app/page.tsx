@@ -14,9 +14,9 @@ export default function Home() {
           <Skills />
           <FinalCTA />
         </div>
-        {/* <div className="z-100 fixed bg-brand-black inset-0 laptop:hidden"> */}
-        {/*   <MobileWarning /> */}
-        {/* </div> */}
+        <div className="z-100 fixed bg-brand-black inset-0 laptop:hidden">
+          <MobileWarning />
+        </div>
       </main>
     </div>
   );
