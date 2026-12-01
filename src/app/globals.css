@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 /* Fonts are loaded via Next.js localFont in src/lib/fonts.ts */
 
 @theme {
@@ -117,8 +113,14 @@
   --background-end-rgb: 0, 0, 0;
 }
 
-body, button {
-  cursor: url('/cursors/UserCursor.png'), auto;
+@layer base {
+  body, button {
+    cursor: url('/cursors/UserCursor.png'), auto;
+  }
+
+  input:disabled, button:disabled, textarea:disabled  {
+    cursor: not-allowed;
+  }
 }
 
 @layer components {
