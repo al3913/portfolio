@@ -1,11 +1,12 @@
 import ContactForm from '@/components/ContactForm'
-import ActionContactForm from '@/components/ActionContactForm'
 
 export default function Components() {
   return (
-    <div className="mx-auto max-w-[425px] pt-8 px-4 md:max-w-[768px] md:pt-16 md:px-8">
-      <ContactForm />
-      <ActionContactForm />
+    <div className="flex flex-col gap-10 mx-auto max-w-[425px] pt-8 px-4 md:max-w-[768px] md:pt-16 md:px-8">
+      <div className="flex flex-col gap-4">
+        <h2 className="text-headline text-neutral-100">Contact Form</h2>
+        <ContactForm />
+      </div>
     </div>
   )
 }

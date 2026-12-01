@@ -120,7 +120,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form ref={form} noValidate onSubmit={handleSubmit} className="flex flex-col self-stretch items-start gap-4 ">
+    <form ref={form} noValidate onSubmit={handleSubmit} className="flex flex-col self-stretch items-start gap-2">
       <label className="w-full text-neutral-100">
         name
         <input
