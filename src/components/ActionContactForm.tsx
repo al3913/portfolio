@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useId, useState, useRef } from 'react';
 import { MorphIcon } from "morphicons/react";
 import { Mail, Send, ICONOIR_STROKE_WIDTH } from "@/icons/iconoir";
+import { cn } from "@/lib/cn";
 
 type Contact = {
   name: string;
@@ -11,7 +12,7 @@ type Contact = {
 }
 
 type Result = {
-  status: "idle" | "error" | "success";
+  status: "idle" | "invalid" | "error" | "success";
   message: string;
   errors: Contact;
 }
@@ -36,7 +37,7 @@ export default function ActionContactForm() {
   const [result, action, isPending] = useActionState(
     async (_: Result, formData: FormData): Promise<Result> => {
       const nextErrors = checkInputs();
-      if (Object.values(nextErrors).some(Boolean)) return { status: "error", message: "Fix the issues in the fields", errors: nextErrors };
+      if (Object.values(nextErrors).some(Boolean)) return { status: "invalid", message: "Fix the issues in the fields", errors: nextErrors };
       await new Promise((r) => setTimeout(r, 2000));
       formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_KEY!);
       try {
@@ -95,7 +96,7 @@ export default function ActionContactForm() {
     ])
   ) as Contact;
 
-  const idleStatus = Object.values(shownErrors).every(error => error === "") ? "" : result.message;
+  const idleStatus = Object.values(shownErrors).every(error => !error) && result.status === "invalid" ? "" : result.message;
 
   const submitDisabled = Object.values(contact).every((val) => val === "");
 
@@ -174,7 +175,13 @@ export default function ActionContactForm() {
         >
           <MorphIcon icon={isPending ? Mail : Send} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />
         </button>
-        <span className={`${result.status === "error" ? "text-red-200" : "text-neutral-100"} break-all`} role="status" aria-atomic="true">{isPending ? "Sending..." : idleStatus}</span>
+        <span className={cn(`text-neutral-100 break-all`,
+          (result.status === "error" || result.status === "invalid") && !isPending && "text-red-200")}
+          role="status"
+          aria-atomic="true"
+        >
+          {isPending ? "Sending..." : idleStatus}
+        </span>
       </div>
     </form>
   );
