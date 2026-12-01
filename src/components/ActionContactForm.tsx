@@ -23,6 +23,8 @@ const EMPTY_CONTACT: Contact = {
   message: "",
 }
 
+const FIELDS = Object.keys(EMPTY_CONTACT) as (keyof Contact)[];
+
 const INITIAL_RESULT: Result = {
   status: "idle",
   message: "",
@@ -76,39 +78,38 @@ export default function ActionContactForm() {
     inputToFocus.current = null;
   }, [result.errors])
 
-  const validate = (field: keyof Contact, value: string): Partial<Record<keyof Contact, string>> => {
+  const validate = (field: keyof Contact, value: string): string => {
     if (!value.trim()) {
-      return { [field]: `${field.charAt(0).toUpperCase() + field.slice(1)} is required` };
+      return `${field.charAt(0).toUpperCase() + field.slice(1)} is required`;
     }
     if (field === "email") {
       const emailField = form.current?.elements.namedItem("email") as HTMLInputElement;
       if (emailField?.validity.typeMismatch) {
-        return { [field]: `Enter a valid ${field}` };
+        return `Enter a valid ${field}`;
       }
     }
-    return { [field]: "" };
+    return "";
   }
 
   const shownErrors = Object.fromEntries(
-    (Object.keys(contact) as (keyof Contact)[]).map((f) => [
+    FIELDS.map((f) => [
       f,
-      result.errors[f] && validate(f, contact[f])[f]
+      result.errors[f] && validate(f, contact[f])
     ])
   ) as Contact;
 
-  const idleStatus = Object.values(shownErrors).every(error => !error) && result.status === "invalid" ? "" : result.message;
+  const hasErrors = Object.values(shownErrors).some(Boolean);
+  const idleStatus = !hasErrors && result.status === "invalid" ? "" : result.message;
 
-  const submitDisabled = Object.values(contact).every((val) => val === "");
+  const submitDisabled = Object.values(contact).every((val) => val === "") || hasErrors;
 
   const checkInputs = () => {
     let first = null;
     let errors = EMPTY_CONTACT;
-    for (const fieldInput of Object.keys(contact) as (keyof Contact)[]) {
+    for (const fieldInput of FIELDS) {
       const error = validate(fieldInput, contact[fieldInput]);
-      if (error[fieldInput]) {
-        if (!first) first = fieldInput;
-      }
-      errors = { ...errors, ...error }
+      if (error && !first) first = fieldInput;
+      errors = { ...errors, [fieldInput]: error }
     }
     if (first) inputToFocus.current = form.current?.elements.namedItem(first) as HTMLInputElement;
     return errors;
