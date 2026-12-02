@@ -1,4 +1,5 @@
 import ContactForm from '@/components/ContactForm'
+import Button from '@/components/Button'
 
 export default function Components() {
   return (
@@ -6,6 +7,14 @@ export default function Components() {
       <div className="flex flex-col gap-4">
         <h2 className="text-headline text-neutral-100">Contact Form</h2>
         <ContactForm />
+      </div>
+      <div className="flex flex-col gap-4 items-start">
+        <h2 className="text-headline text-neutral-100">Button</h2>
+        <div className="flex gap-3">
+          <Button> Button </Button>
+          <Button> Button </Button>
+          <Button> Button </Button>
+        </div>
       </div>
     </div>
   )

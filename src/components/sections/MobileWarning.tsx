@@ -11,7 +11,7 @@ interface MaintenanceProps {
 export default function MobileWarning({ className = '' }: MaintenanceProps) {
   return (
     <div 
-      className={`flex flex-col gap-2_5 items-center justify-center relative w-full h-full ${className}`}
+      className={`flex flex-col gap-2.5 items-center justify-center relative w-full h-full ${className}`}
       data-name="Maintenance" 
       data-node-id="66:88"
     >

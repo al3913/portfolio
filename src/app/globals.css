@@ -94,9 +94,6 @@
   --font-weight-h2: 500;       /* Adjust to your needs */
   --letter-spacing-h2: 0.01em; /* Adjust to your needs */
   
-  /* Spacing */
-  --spacing-122: 122px;
-  --spacing-2_5: 10px;
   
   /* Dimensions */
   --width-500: 500px;
@@ -124,6 +121,52 @@
 }
 
 @layer components {
+
+  .button {
+    --background-color: var(--color-neutral-100);
+    --color: var(--color-neutral-900);
+    background-color: var(--background-color);
+    color: var(--color);
+    position: relative;
+    border-width: 1px;
+    border-style: solid;
+    padding: --spacing(2);
+    border-radius: --spacing(4);
+    transition: all 500ms var(--default-transition-timing-function);
+
+    &[aria-busy="true"]{
+      & > * {
+        color: transparent;
+      }
+      
+      &::after {
+        position: absolute;
+        content: "";
+        border-width: 2px;
+        border-style: solid;
+        border-color: transparent transparent transparent var(--color);
+        border-radius: 50%;
+        inset: 0;
+        margin: auto;
+        width: --spacing(6);
+        aspect-ratio: 1;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          rotate: 1turn;
+        }
+      }
+    }
+    
+  }
+
+  .button--primary {
+    --background-color: var(--color-neutral-100);
+    --color: var(--color-neutral-900);
+
+  }
 
   .text-display{
     font-family: var(--font-markl), monospace;
