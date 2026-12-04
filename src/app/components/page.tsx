@@ -10,10 +10,12 @@ export default function Components() {
       </div>
       <div className="flex flex-col gap-4 items-start">
         <h2 className="text-headline text-neutral-100">Button</h2>
+        <input type="checkbox"> Loading </input>
         <div className="flex gap-3">
           <Button> Button </Button>
-          <Button> Button </Button>
-          <Button> Button </Button>
+          <Button variant="secondary"> Button </Button>
+          <Button variant="ghost"> Button </Button>
+          <Button variant="danger"> Button </Button>
         </div>
       </div>
     </div>

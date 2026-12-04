@@ -125,14 +125,20 @@
   .button {
     --background-color: var(--color-neutral-100);
     --color: var(--color-neutral-900);
+    --border-color: var(--color);
     background-color: var(--background-color);
     color: var(--color);
+    border-color: var(--border-color);
     position: relative;
     border-width: 1px;
     border-style: solid;
     padding: --spacing(2);
     border-radius: --spacing(4);
     transition: all 500ms var(--default-transition-timing-function);
+
+    &:not([aria-disabled="true"]):hover {
+      transform: translateY(-4px);
+    }
 
     &[aria-busy="true"]{
       & > * {
@@ -165,7 +171,21 @@
   .button--primary {
     --background-color: var(--color-neutral-100);
     --color: var(--color-neutral-900);
+  }
 
+  .button--secondary {
+    --background-color: var(--color-neutral-900);
+    --color: var(--color-neutral-100);
+  }
+
+  .button--ghost {
+
+  }
+
+  .button--danger {
+    --background-color: var(--color-red-50);
+    --color: var(--color-red-950);
+    --border-color: var(--color-red-500);
   }
 
   .text-display{
