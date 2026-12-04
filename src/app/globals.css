@@ -7,7 +7,7 @@
   --color-black: #000000;
   --color-white: #ffffff;
   /* Brand aliases → closest Figma palette shade (previous values in comments) */
-  --color-brand-black: var(--color-neutral-950);      /* was #00000D */
+  --color-brand-black: var(--color-neutral-900);      /* was #00000D */
   --color-brand-light-blue: var(--color-neutral-100); /* was #CCDCFF */
   --color-pal-light-blue: var(--color-blue-300);      /* was #5F8EEF */
   --color-pal-dark-blue: var(--color-blue-600);       /* was #1245AD */
@@ -179,12 +179,14 @@
   }
 
   .button--ghost {
-
+    --background-color: var(--color-neutral-900);
+    --color: var(--color-neutral-100);
+    --border-color: var(--color-neutral-900);
   }
 
   .button--danger {
-    --background-color: var(--color-red-50);
-    --color: var(--color-red-950);
+    --background-color: var(--color-red-500);
+    --color: var(--color-red-50);
     --border-color: var(--color-red-500);
   }
 
