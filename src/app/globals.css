@@ -136,9 +136,18 @@
     border-radius: --spacing(4);
     transition: all 500ms var(--default-transition-timing-function);
 
-    &:not([aria-disabled="true"]):hover {
-      transform: translateY(-4px);
+    &:hover {
+      transform: translateY(-4px) scale(1.05);
     }
+
+    &:active {
+      transform: translateY(4px);
+    }
+
+    &[aria-disabled="true"] {
+      opacity: 40%;
+    }
+
 
     &[aria-busy="true"]{
       & > * {
@@ -171,23 +180,58 @@
   .button--primary {
     --background-color: var(--color-neutral-100);
     --color: var(--color-neutral-900);
+
+    &:hover {
+      --background-color: var(--color-neutral-200);
+    }
+
+    &:active {
+      --background-color: var(--color-neutral-300);
+    }
   }
 
   .button--secondary {
     --background-color: var(--color-neutral-900);
     --color: var(--color-neutral-100);
+
+    &:hover {
+      --background-color: var(--color-neutral-800);
+    }
+
+    &:active {
+      --background-color: var(--color-neutral-700);
+    }
   }
 
   .button--ghost {
-    --background-color: var(--color-neutral-900);
+    --background-color: transparent;;
     --color: var(--color-neutral-100);
-    --border-color: var(--color-neutral-900);
+    --border-color: transparent;
+
+    &:hover {
+      --background-color: var(--color-neutral-800);
+    }
+
+    &:active {
+      --background-color: var(--color-neutral-700);
+    }
+
   }
 
   .button--danger {
     --background-color: var(--color-red-500);
     --color: var(--color-red-50);
     --border-color: var(--color-red-500);
+
+    &:hover {
+      --background-color: var(--color-red-600);
+      --border-color: var(--color-red-600);
+    }
+
+    &:active {
+      --background-color: var(--color-red-700);
+      --border-color: var(--color-red-700);
+    }
   }
 
   .text-display{
