@@ -115,7 +115,7 @@
     cursor: url('/cursors/UserCursor.png'), auto;
   }
 
-  input:disabled, button:disabled, textarea:disabled  {
+  input:disabled, button:disabled, textarea:disabled, input[aria-disabled="true"], button[aria-disabled="true"], textarea[aria-disabled="true"]  {
     cursor: not-allowed;
   }
 }
@@ -146,6 +146,7 @@
 
     &[aria-disabled="true"] {
       opacity: 40%;
+      transform: none;
     }
 
 
@@ -181,12 +182,14 @@
     --background-color: var(--color-neutral-100);
     --color: var(--color-neutral-900);
 
-    &:hover {
-      --background-color: var(--color-neutral-200);
-    }
+    &:not([aria-disabled="true"]) {
+      &:hover {
+        --background-color: var(--color-neutral-200);
+      }
 
-    &:active {
-      --background-color: var(--color-neutral-300);
+      &:active {
+        --background-color: var(--color-neutral-300);
+      }
     }
   }
 
@@ -194,12 +197,14 @@
     --background-color: var(--color-neutral-900);
     --color: var(--color-neutral-100);
 
-    &:hover {
-      --background-color: var(--color-neutral-800);
-    }
+    &:not([aria-disabled="true"]) {
+      &:hover {
+        --background-color: var(--color-neutral-800);
+      }
 
-    &:active {
-      --background-color: var(--color-neutral-700);
+      &:active {
+        --background-color: var(--color-neutral-700);
+      }
     }
   }
 
@@ -208,14 +213,15 @@
     --color: var(--color-neutral-100);
     --border-color: transparent;
 
-    &:hover {
-      --background-color: var(--color-neutral-800);
-    }
+    &:not([aria-disabled="true"]) {
+      &:hover {
+        --background-color: var(--color-neutral-800);
+      }
 
-    &:active {
-      --background-color: var(--color-neutral-700);
+      &:active {
+        --background-color: var(--color-neutral-700);
+      }
     }
-
   }
 
   .button--danger {
@@ -223,14 +229,16 @@
     --color: var(--color-red-50);
     --border-color: var(--color-red-500);
 
-    &:hover {
-      --background-color: var(--color-red-600);
-      --border-color: var(--color-red-600);
-    }
+    &:not([aria-disabled="true"]) {
+      &:hover {
+        --background-color: var(--color-red-600);
+        --border-color: var(--color-red-600);
+      }
 
-    &:active {
-      --background-color: var(--color-red-700);
-      --border-color: var(--color-red-700);
+      &:active {
+        --background-color: var(--color-red-700);
+        --border-color: var(--color-red-700);
+      }
     }
   }
 
