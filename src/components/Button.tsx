@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn'
 type Props = ComponentPropsWithoutRef<"button"> & {
   variant?: "primary" | "secondary" | "ghost" | "danger";
   loading?: boolean;
+  size?: "sm" | "md" | "lg";
   children: ReactNode;
 }
 
@@ -12,6 +13,7 @@ export default function Button({
   disabled,
   className = "",
   variant = "primary",
+  size = "sm",
   loading = false,
   children,
   ...props
@@ -20,8 +22,8 @@ export default function Button({
   return (
     <button
       {...props}
-      className={cn(`text-button button button--${variant}`, className)}
-      type={type}
+      className={cn(`text-button button button--${variant}`, className)} type={type}
+      data-size={size}
       aria-disabled={loading || disabled}
       aria-busy={loading || undefined}
     >

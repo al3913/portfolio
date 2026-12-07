@@ -3,6 +3,15 @@
 /* Fonts are loaded via Next.js localFont in src/lib/fonts.ts */
 
 @theme {
+  /* Semantic */ 
+  --control-height-sm: --spacing(10);
+  --control-height-md: --spacing(11);
+  --control-height-lg: --spacing(12);
+
+  --control-padding-x-sm: --spacing(2.5);
+  --control-padding-x-md: --spacing(3.5);
+  --control-padding-x-lg: --spacing(4.5);
+
   /* Colors */
   --color-black: #000000;
   --color-white: #ffffff;
@@ -118,6 +127,22 @@
   input:disabled, button:disabled, textarea:disabled, input[aria-disabled="true"], button[aria-disabled="true"], textarea[aria-disabled="true"]  {
     cursor: not-allowed;
   }
+
+  [data-size="sm"] {
+    --control-h: var(--control-height-sm);
+    --padding-x: var(--control-padding-x-sm);
+  }
+
+  [data-size="md"] {
+    --control-h: var(--control-height-md);
+    --padding-x: var(--control-padding-x-md);
+  }
+
+  [data-size="lg"] {
+    --control-h: var(--control-height-lg);
+    --padding-x: var(--control-padding-x-lg);
+  }
+
 }
 
 @layer components {
@@ -132,9 +157,10 @@
     position: relative;
     border-width: 1px;
     border-style: solid;
-    padding: --spacing(2);
+    padding-inline: var(--padding-x);
     border-radius: --spacing(4);
     transition: all 300ms var(--default-transition-timing-function);
+    height: var(--control-h);
 
     &:hover {
       transform: translateY(-4px) scale(1.05);
@@ -200,10 +226,12 @@
     &:not([aria-disabled="true"]) {
       &:hover {
         --background-color: var(--color-neutral-800);
+        --border-color: var(--color-neutral-200);
       }
 
       &:active {
         --background-color: var(--color-neutral-700);
+        --border-color: var(--color-neutral-300);
       }
     }
   }
@@ -227,17 +255,17 @@
   .button--danger {
     --background-color: var(--color-red-500);
     --color: var(--color-red-50);
-    --border-color: var(--color-red-500);
+    --border-color: var(--color-red-400);
 
     &:not([aria-disabled="true"]) {
       &:hover {
         --background-color: var(--color-red-600);
-        --border-color: var(--color-red-600);
+        --border-color: var(--color-red-500);
       }
 
       &:active {
         --background-color: var(--color-red-700);
-        --border-color: var(--color-red-700);
+        --border-color: var(--color-red-600);
       }
     }
   }
