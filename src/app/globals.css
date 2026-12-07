@@ -12,9 +12,26 @@
   --control-padding-x-md: --spacing(3.5);
   --control-padding-x-lg: --spacing(4.5);
 
-  /* Colors */
-  --color-black: #000000;
-  --color-white: #ffffff;
+  --background-color-page: var(--color-neutral-900);
+  --background-color-primary: var(--color-neutral-100);
+  --background-color-primary-hover: var(--color-neutral-200);
+  --background-color-primary-active: var(--color-neutral-300);
+  --text-color-primary: var(--color-neutral-900);
+  --background-color-secondary: var(--color-neutral-900);
+  --background-color-secondary-hover: var(--color-neutral-800);
+  --background-color-secondary-active: var(--color-neutral-700);
+  --text-color-secondary: var(--color-neutral-100);
+  --border-color-secondary: var(--color-neutral-100);
+  --border-color-secondary-hover: var(--color-neutral-200);
+  --border-color-secondary-active: var(--color-neutral-300);
+  --background-color-danger: var(--color-red-500);
+  --background-color-danger-hover: var(--color-red-600);
+  --background-color-danger-active: var(--color-red-700);
+  --text-color-danger: var(--color-red-50);
+  --border-color-danger: var(--color-red-400);
+  --border-color-danger-hover: var(--color-red-500);
+  --border-color-danger-active: var(--color-red-600);
+
   /* Brand aliases → closest Figma palette shade (previous values in comments) */
   --color-brand-black: var(--color-neutral-900);      /* was #00000D */
   --color-brand-light-blue: var(--color-neutral-100); /* was #CCDCFF */
@@ -243,11 +260,11 @@
 
     &:not([aria-disabled="true"]) {
       &:hover {
-        --background-color: var(--color-neutral-800);
+        --background-color: color-mix(in oklch, currentColor 12%, transparent);
       }
 
       &:active {
-        --background-color: var(--color-neutral-700);
+        --background-color: color-mix(in oklch, currentColor 20%, transparent);
       }
     }
   }
