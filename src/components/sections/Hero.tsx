@@ -15,7 +15,7 @@ const words = ["challenges", "frustrations", "painpoints"];
 
 export default function Hero() {
   return (
-    <div className="flex flex-col gap-[140px] items-start justify-center pb-0 relative w-full bg-brand-black">
+    <div className="flex flex-col gap-[140px] items-start justify-center pb-0 relative w-full bg-page">
       {/* Headline Section */}
       <motion.div
         className="relative w-full max-w-6xl"
@@ -24,7 +24,7 @@ export default function Hero() {
         animate="animate"
       >
         <motion.div
-          className="text-display font-bold relative text-brand-light-blue text-[32px] md:text-[40px] lg:text-[48px] leading-[1.25] lg:leading-[64px]"
+          className="text-display font-bold relative text-default text-[32px] md:text-[40px] lg:text-[48px] leading-[1.25] lg:leading-[64px]"
           variants={staggerContainer}
         >
           <motion.p variants={fadeInUp} transition={defaultTransition}>
@@ -39,7 +39,7 @@ export default function Hero() {
       {/* Body Section */}
       <div className="relative w-full max-w-2xl">
         <motion.div
-          className="text-body relative text-brand-light-blue max-w-[589px]"
+          className="text-body relative text-default max-w-[589px]"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...defaultTransition, delay: 0.25 }}

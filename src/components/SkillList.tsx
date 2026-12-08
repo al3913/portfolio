@@ -20,7 +20,7 @@ const SkillList = ({ items, className }: Props) => {
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
         >
           <Image src={item.icon} width={21} height={21} alt={'icon for ' + item.name}/>
-          <h4 className="text-body text-brand-light-blue">{item.name}</h4>
+          <h4 className="text-body text-default">{item.name}</h4>
         </motion.div>
       ))}
     </ul>

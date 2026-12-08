@@ -16,9 +16,9 @@ export default function RootLayout({
 }>) {
   
   return (
-    <html lang="en" className={`${marklMono.variable} ${ethosNova.variable} bg-brand-black`}>
+    <html lang="en" className={`${marklMono.variable} ${ethosNova.variable} bg-page`}>
       <body
-        className="antialiased bg-brand-black relative"
+        className="antialiased bg-page relative"
       >
         {children}
         <Analytics/>
