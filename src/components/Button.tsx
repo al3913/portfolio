@@ -5,8 +5,18 @@ type Props = ComponentPropsWithoutRef<"button"> & {
   variant?: "primary" | "secondary" | "ghost" | "danger";
   loading?: boolean;
   size?: "sm" | "md" | "lg";
-  children: ReactNode;
-}
+  icon?: ReactNode;
+} & (
+    {
+      children?: ReactNode;
+      "aria-label": string;
+    }
+    |
+    {
+      children: ReactNode;
+      "aria-label"?: string;
+    }
+  )
 
 export default function Button({
   type = "button",
@@ -15,6 +25,7 @@ export default function Button({
   variant = "primary",
   size = "sm",
   loading = false,
+  icon,
   children,
   ...props
 }: Props) {
@@ -27,7 +38,7 @@ export default function Button({
       aria-disabled={loading || disabled}
       aria-busy={loading || undefined}
     >
-      <span>{children}</span>
+      <span className="">{icon}{children}</span>
     </button>
   );
 }

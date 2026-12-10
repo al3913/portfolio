@@ -8,9 +8,9 @@
   --control-height-md: --spacing(11);
   --control-height-lg: --spacing(12);
 
-  --control-padding-x-sm: --spacing(2.5);
-  --control-padding-x-md: --spacing(3.5);
-  --control-padding-x-lg: --spacing(4.5);
+  --control-padding-x-sm: --spacing(2);
+  --control-padding-x-md: --spacing(3);
+  --control-padding-x-lg: --spacing(4);
 
   --radius-control-sm: --spacing(4);
   --radius-control-md: --spacing(5);
