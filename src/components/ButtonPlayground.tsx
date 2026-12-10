@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Button from '@/components/Button';
 import { MorphIcon } from "morphicons/react";
-import { Mail, Send, ICONOIR_STROKE_WIDTH } from "@/icons/iconoir";
+import { Send, ICONOIR_STROKE_WIDTH } from "@/icons/iconoir";
 
 export default function ButtonPlayground() {
   const sizes: ("sm" | "md" | "lg")[] = ["sm", "md", "lg"];

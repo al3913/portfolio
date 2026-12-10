@@ -3,6 +3,7 @@
 import { useEffect, useId, useState, useRef, type SubmitEvent } from 'react';
 import { MorphIcon } from "morphicons/react";
 import { Mail, Send, ICONOIR_STROKE_WIDTH } from "@/icons/iconoir";
+import Button from './Button';
 
 type Contact = {
   name: string;
@@ -162,14 +163,14 @@ export default function ContactForm() {
       <span id={`${id}-message`} className="text-red-200">{errors["message"]}</span>
 
       <div className="flex items-center gap-3">
-        <button
-          className="bg-neutral-100 border border-neutral-500 rounded-2xl p-2 transition duration-500 motion-reduce:transition-none aria-disabled:opacity-40"
-          aria-disabled={pending || submitDisabled}
-          aria-busy={pending || undefined}
-          aria-label={pending ? "Sending Message..." : "Send Message"}
-        >
-          <MorphIcon icon={pending ? Mail : Send} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />
-        </button>
+        <Button
+          type="submit"
+          loading={pending}
+          disabled={pending || submitDisabled}
+          aria-label="Send Message"
+          icon={<MorphIcon icon={Send} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />
+          }
+        />
         <span className="text-neutral-100 break-all" role="status" aria-atomic="true">{status}</span>
       </div>
     </form>
