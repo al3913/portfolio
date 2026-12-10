@@ -176,8 +176,12 @@
     border-style: var(--border-style-control);
     padding-inline: var(--padding-x);
     border-radius: var(--radius-control);
-    transition: all 300ms var(--default-transition-timing-function);
+    transition: all 225ms ease-out;
     height: var(--control-h);
+
+    & > * {
+      transition: color 225ms ease-out 75ms;
+    }
 
     &:hover {
       transform: translateY(-4px) scale(1.05);
@@ -186,6 +190,22 @@
     &:active {
       transform: translateY(4px);
     }
+
+    &::after {
+        position: absolute;
+        content: "";
+        border-width: 2px;
+        border-style: solid;
+        border-color: transparent transparent transparent var(--color);
+        border-radius: 50%;
+        inset: 0;
+        margin: auto;
+        width: --spacing(6);
+        aspect-ratio: 1;
+        opacity: 0;
+        transition: opacity 150ms ease-in;
+        animation: var(--animate-spin);
+      }
 
     &[data-icon-only] {
       padding-inline: 0;
@@ -199,22 +219,15 @@
 
 
     &[aria-busy="true"]{
+      transition: all 225ms ease-in;
       & > * {
+        transition: color 225ms ease-in;
         color: transparent;
       }
       
       &::after {
-        position: absolute;
-        content: "";
-        border-width: 2px;
-        border-style: solid;
-        border-color: transparent transparent transparent var(--color);
-        border-radius: 50%;
-        inset: 0;
-        margin: auto;
-        width: --spacing(6);
-        aspect-ratio: 1;
-        animation: var(--animate-spin);
+        transition: opacity 150ms ease-out 75ms;
+        opacity: 100%;
       }
     }
     
