@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import Button from '@/components/Button';
-import { MorphIcon } from "morphicons/react";
-import { Send, ICONOIR_STROKE_WIDTH } from "@/icons/iconoir";
+import { Send } from "@/icons/iconoir";
 
 export default function ButtonPlayground() {
   const sizes: ("sm" | "md" | "lg")[] = ["sm", "md", "lg"];
@@ -30,27 +29,27 @@ export default function ButtonPlayground() {
             <Button
               loading={loading}
               size={size}
-              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              icon={Send}
               aria-label="Send Message"
             />
             <Button
               loading={loading}
               size={size}
-              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              icon={Send}
               aria-label="Send Message"
               variant="secondary"
             />
             <Button
               loading={loading}
               size={size}
-              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              icon={Send}
               aria-label="Send Message"
               variant="ghost"
             />
             <Button
               loading={loading}
               size={size}
-              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              icon={Send}
               aria-label="Send Message"
               variant="danger"
             />
@@ -62,27 +61,27 @@ export default function ButtonPlayground() {
             <Button
               loading={loading}
               size={size}
-              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              icon={Send}
               aria-label="Send Message"
             > Send </Button>
             <Button
               loading={loading}
               size={size}
-              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              icon={Send}
               aria-label="Send Message"
               variant="secondary"
             > Send </Button>
             <Button
               loading={loading}
               size={size}
-              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              icon={Send}
               aria-label="Send Message"
               variant="ghost"
             > Send </Button>
             <Button
               loading={loading}
               size={size}
-              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              icon={Send}
               aria-label="Send Message"
               variant="danger"
             > Send </Button>

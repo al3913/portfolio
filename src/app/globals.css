@@ -196,7 +196,7 @@
         content: "";
         border-width: 2px;
         border-style: solid;
-        border-color: transparent transparent transparent var(--color);
+        border-color: transparent var(--color) var(--color) var(--color);
         border-radius: 50%;
         inset: 0;
         margin: auto;
@@ -218,7 +218,8 @@
     }
 
 
-    &[aria-busy="true"]{
+    /* Icon-only buttons morph their icon into a spinner instead (see ButtonPlayground). */
+    &[aria-busy="true"]:not([data-icon-only]){
       transition: all 225ms ease-in;
       & > * {
         transition: color 225ms ease-in;

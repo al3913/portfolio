@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useId, useState, useRef, type SubmitEvent } from 'react';
-import { MorphIcon } from "morphicons/react";
-import { Mail, Send, ICONOIR_STROKE_WIDTH } from "@/icons/iconoir";
+import { Send } from "@/icons/iconoir";
 import Button from './Button';
 
 type Contact = {
@@ -168,8 +167,7 @@ export default function ContactForm() {
           loading={pending}
           disabled={pending || submitDisabled}
           aria-label="Send Message"
-          icon={<MorphIcon icon={Send} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />
-          }
+          icon={Send}
         />
         <span className="text-neutral-100 break-all" role="status" aria-atomic="true">{status}</span>
       </div>
