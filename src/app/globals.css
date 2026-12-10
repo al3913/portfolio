@@ -4,13 +4,13 @@
 
 @theme {
   /* Semantic */ 
-  --control-height-sm: --spacing(10);
-  --control-height-md: --spacing(11);
-  --control-height-lg: --spacing(12);
+  --spacing-control-sm: --spacing(10);
+  --spacing-control-md: --spacing(11);
+  --spacing-control-lg: --spacing(12);
 
-  --control-padding-x-sm: --spacing(2);
-  --control-padding-x-md: --spacing(3);
-  --control-padding-x-lg: --spacing(4);
+  --spacing-control-px-sm: --spacing(2);
+  --spacing-control-px-md: --spacing(3);
+  --spacing-control-px-lg: --spacing(4);
 
   --radius-control-sm: --spacing(4);
   --radius-control-md: --spacing(4);
@@ -146,20 +146,20 @@
   }
 
   [data-size="sm"] {
-    --control-h: var(--control-height-sm);
-    --padding-x: var(--control-padding-x-sm);
+    --control-h: var(--spacing-control-sm);
+    --padding-x: var(--spacing-control-px-sm);
     --radius-control: var(--radius-control-sm);
   }
 
   [data-size="md"] {
-    --control-h: var(--control-height-md);
-    --padding-x: var(--control-padding-x-md);
+    --control-h: var(--spacing-control-md);
+    --padding-x: var(--spacing-control-px-md);
     --radius-control: var(--radius-control-md);
   }
 
   [data-size="lg"] {
-    --control-h: var(--control-height-lg);
-    --padding-x: var(--control-padding-x-lg);
+    --control-h: var(--spacing-control-lg);
+    --padding-x: var(--spacing-control-px-lg);
     --radius-control: var(--radius-control-lg);
   }
 

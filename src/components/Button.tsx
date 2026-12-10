@@ -40,7 +40,7 @@ export default function Button({
       aria-disabled={loading || disabled}
       aria-busy={loading || undefined}
     >
-      <span className="">{icon}{children}</span>
+      <span className="inline-flex gap-[calc(0.5*var(--padding-x))] items-center">{icon}{children}</span>
     </button>
   );
 }

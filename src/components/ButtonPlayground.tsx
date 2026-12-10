@@ -26,7 +26,7 @@ export default function ButtonPlayground() {
               size={size}
               icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
               aria-label="Send Message"
-            />
+            > Send </Button>
             <Button
               loading={loading}
               size={size}
