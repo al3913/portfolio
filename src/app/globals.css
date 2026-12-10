@@ -13,8 +13,8 @@
   --control-padding-x-lg: --spacing(4);
 
   --radius-control-sm: --spacing(4);
-  --radius-control-md: --spacing(5);
-  --radius-control-lg: --spacing(6);
+  --radius-control-md: --spacing(4);
+  --radius-control-lg: --spacing(4);
 
   --border-width-control: 0.1rem;
   --border-style-control: solid;
@@ -185,6 +185,11 @@
 
     &:active {
       transform: translateY(4px);
+    }
+
+    &[data-icon-only] {
+      padding-inline: 0;
+      width: var(--control-h);
     }
 
     &[aria-disabled="true"] {

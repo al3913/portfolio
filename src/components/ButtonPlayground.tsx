@@ -14,21 +14,42 @@ export default function ButtonPlayground() {
         Loading
         <input type="checkbox" checked={loading} onChange={(e) => setLoading(e.target.checked)} />
       </label>
-      <div className="flex gap-3 sm:flex-col sm:items-start">
+      <div className="flex gap-3 sm:flex-col">
         {sizes.map((size) => (
-          <div key={"button" + size} className="flex flex-col gap-3 sm:flex-row">
+          <div key={"button" + size} className="flex flex-col gap-3 items-start sm:flex-row">
             <Button loading={loading} size={size}> Button </Button>
             <Button loading={loading} size={size} variant="secondary"> Button </Button>
             <Button loading={loading} size={size} variant="ghost"> Button </Button>
             <Button loading={loading} size={size} variant="danger"> Button </Button>
+            <Button
+              loading={loading}
+              size={size}
+              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              aria-label="Send Message"
+            />
+            <Button
+              loading={loading}
+              size={size}
+              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              aria-label="Send Message"
+              variant="secondary"
+            />
+            <Button
+              loading={loading}
+              size={size}
+              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              aria-label="Send Message"
+              variant="ghost"
+            />
+            <Button
+              loading={loading}
+              size={size}
+              icon={<MorphIcon icon={Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
+              aria-label="Send Message"
+              variant="danger"
+            />
           </div>
         ))}
-        <Button
-          loading={loading}
-          size="sm"
-          icon={<MorphIcon icon={loading ? Mail : Send} size={24} strokeWidth={ICONOIR_STROKE_WIDTH} spring="smooth" reducedMotion='user' />}
-          aria-label="Send Message"
-        />
       </div>
     </>
   )
