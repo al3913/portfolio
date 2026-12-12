@@ -4,9 +4,9 @@
 
 @theme {
   /* Semantic */ 
-  --spacing-control-sm: --spacing(10);
-  --spacing-control-md: --spacing(11);
-  --spacing-control-lg: --spacing(12);
+  --spacing-control-sm: --spacing(11);
+  --spacing-control-md: --spacing(12);
+  --spacing-control-lg: --spacing(13);
 
   --spacing-control-px-sm: --spacing(2);
   --spacing-control-px-md: --spacing(3);
@@ -196,7 +196,7 @@
         content: "";
         border-width: 2px;
         border-style: solid;
-        border-color: transparent var(--color) var(--color) var(--color);
+        border-color: transparent transparent transparent var(--color);
         border-radius: 50%;
         inset: 0;
         margin: auto;
