@@ -30,7 +30,7 @@ export default function AboutMe() {
           transition={defaultTransition}
         >
           <div className="flex gap-[12px] items-center h-[68px]">
-            <p className="text-headline text-brand-light-blue">
+            <p className="text-headline text-default">
               {"Who's this guy?"}
             </p>
             <motion.div
@@ -41,7 +41,7 @@ export default function AboutMe() {
               <Image src="/chibis/chibi-down.png" alt="Chibi Andy pointing down" width={68} height={68} className="h-[58px] object-cover object-top"/>
             </motion.div>
           </div>
-                    <p className="text-body text-brand-light-blue max-w-[471px] text-[18px]">
+                    <p className="text-body text-default max-w-[471px] text-[18px]">
                         {"I’m a software engineer who blends full-stack development with a strong focus on design and usability. Whether it’s building tools that save hours of work or creating apps that feel intuitive from the first tap, I aim for solutions that leave a lasting impact on the people who use them."}
                     </p>
         </motion.div>

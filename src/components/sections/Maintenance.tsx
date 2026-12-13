@@ -11,7 +11,7 @@ interface MaintenanceProps {
 export default function Maintenance({ className = '' }: MaintenanceProps) {
   return (
     <div 
-      className={`flex flex-col gap-2_5 items-center justify-center relative w-full h-full ${className}`}
+      className={`flex flex-col gap-2.5 items-center justify-center relative w-full h-full ${className}`}
       data-name="Maintenance" 
       data-node-id="66:88"
     >
@@ -24,7 +24,7 @@ export default function Maintenance({ className = '' }: MaintenanceProps) {
         data-node-id="228:113"
       />
       <div 
-        className="flex flex-col gap-10 text-brand-light-blue text-center"
+        className="flex flex-col gap-10 text-default text-center"
         data-node-id="228:115"
       >
         <p className="text-display">

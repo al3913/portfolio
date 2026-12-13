@@ -17,7 +17,7 @@ export default function FinalCTA() {
       variants={fadeInUp}
       transition={defaultTransition}
     >
-      <div className="flex flex-col text-headline text-brand-light-blue items-center w-full">
+      <div className="flex flex-col text-headline text-default items-center w-full">
         <p>
           If you have a problem worth solving —
           <span className="font-black"> big, </span>

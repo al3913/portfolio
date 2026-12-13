@@ -23,10 +23,10 @@ export default function ExperienceCard({ className, ...experience }: ExperienceC
                 <div className="flex flex-row gap-[56px] justify-start items-center">
                     <Image src={experience.logo} alt={experience.company} width={149} height={24} className="h-[51.61px] shrink-0"/>
                     <div className="flex flex-col h-full min-w-[410px] shrink-0 gap-[6px]">
-                        <p className="text-brand-light-blue text-title ">{experience.role}</p>
-                        <p className="text-brand-light-blue text-label">{experience.date}</p>
+                        <p className="text-default text-title ">{experience.role}</p>
+                        <p className="text-default text-label">{experience.date}</p>
                     </div>
-                    <p className="text-body text-brand-light-blue">{experience.description}</p>
+                    <p className="text-body text-default">{experience.description}</p>
                 </div>
             </div>
         </motion.div>
