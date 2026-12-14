@@ -1,5 +1,6 @@
 import ContactForm from '@/components/ContactForm';
 import ButtonPlayground from '@/components/ButtonPlayground';
+import Input from '@/components/Input';
 
 export default function Components() {
   return (
@@ -11,6 +12,12 @@ export default function Components() {
       <div className="flex flex-col gap-4 items-start">
         <h2 className="text-headline text-neutral-100">Button</h2>
         <ButtonPlayground />
+      </div>
+      <div className="flex flex-col gap-4 items-start">
+        <h2 className="text-headline text-neutral-100">Input</h2>
+        <Input label="Input" placeholder="Input" size="sm" />
+        <Input label="Input" placeholder="Input" size="md" />
+        <Input label="Input" placeholder="Input" size="lg" />
       </div>
     </div>
   )
