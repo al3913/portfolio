@@ -15,7 +15,7 @@ export default function Components() {
       </div>
       <div className="flex flex-col gap-4 items-start">
         <h2 className="text-headline text-neutral-100">Input</h2>
-        <Input label="Input" placeholder="Input" size="sm" />
+        <Input label="Input" placeholder="Input" size="sm" error="error" />
         <Input label="Input" placeholder="Input" size="md" />
         <Input label="Input" placeholder="Input" size="lg" />
       </div>

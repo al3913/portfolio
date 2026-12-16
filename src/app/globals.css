@@ -21,6 +21,7 @@
 
   --opacity-disabled: 40%;
 
+  --text-color-error: var(--color-red-200);
   --text-color-default: var(--color-neutral-100);
   --background-color-page: var(--color-neutral-900);
   --background-color-primary: var(--color-neutral-100);
