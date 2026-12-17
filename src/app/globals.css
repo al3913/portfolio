@@ -44,7 +44,7 @@
   --border-color-secondary: var(--color-neutral-100);
   --border-color-secondary-hover: var(--color-neutral-200);
   --border-color-secondary-active: var(--color-neutral-300);
-  --background-color-danger-muted: var(--color-red-50);
+  --background-color-danger-muted: var(--color-red-100);
   --background-color-danger-emphasis: var(--color-red-500);
   --background-color-danger-emphasis-hover: var(--color-red-600);
   --background-color-danger-emphasis-active: var(--color-red-700);

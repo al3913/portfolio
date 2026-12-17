@@ -3,6 +3,7 @@
 import { useEffect, useId, useState, useRef, type SubmitEvent } from 'react';
 import { Send } from "@/icons/iconoir";
 import Button from './Button';
+import Input from './Input';
 
 type Contact = {
   name: string;
