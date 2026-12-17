@@ -1,21 +1,20 @@
 'use client'
 
 import { useState } from 'react';
+import Input from '@/components/Input';
 
 export default function InputPlayground() {
   const sizes: ("sm" | "md" | "lg")[] = ["sm", "md", "lg"];
-  const [loading, setLoading] = useState(false);
+  const [hasError, setHasError] = useState(false);
   return (
     <>
       <label className="flex gap-2 items-center text-neutral-100">
-        Loading
-        <input type="checkbox" checked={loading} onChange={(e) => setLoading(e.target.checked)} />
+        Error
+        <input type="checkbox" checked={hasError} onChange={(e) => setHasError(e.target.checked)} />
       </label>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col w-full gap-3">
         {sizes.map((size) => (
-          <div key={"input" + size} className="flex gap-3 items-start">
-
-          </div>
+          <Input key={"input" + size} label="Input" placeholder="Input" size={size} error={hasError ? "Error" : undefined} />
         ))}
       </div>
     </>

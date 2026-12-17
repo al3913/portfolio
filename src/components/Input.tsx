@@ -16,13 +16,13 @@ export default function Input({
   ...props
 }: InputProps) {
   return (
-    <>
+    <div className="flex flex-col gap-1">
       <label className={cn("flex flex-col w-full text-label text-default gap-1")}>
         {label}
         <input
           {...props}
           className={cn(
-            "text-primary bg-primary rounded-(--radius-control) h-(--control-h) px-(--padding-x)",
+            "text-primary text-body bg-primary rounded-(--radius-control) h-(--control-h) px-(--padding-x)",
             !!error && "text-red-900 bg-danger-muted border border-danger focus-visible:outline-focus-ring-danger")}
           type={type}
           aria-disabled={disabled}
@@ -30,10 +30,10 @@ export default function Input({
         />
       </label>
       {!!error &&
-        <span className="text-body text-danger">
+        <span className="text-label text-danger">
           {error}
         </span>
       }
-    </>
+    </div>
   );
 }
