@@ -21,14 +21,16 @@ export default function Input({
         {label}
         <input
           {...props}
-          className={cn("text-primary bg-primary rounded-(--radius-control) h-(--control-h) px-(--padding-x)")}
+          className={cn(
+            "text-primary bg-primary rounded-(--radius-control) h-(--control-h) px-(--padding-x)",
+            !!error && "text-red-900 bg-danger-muted border border-danger focus-visible:outline-focus-ring-danger")}
           type={type}
           aria-disabled={disabled}
           data-size={size}
         />
       </label>
       {!!error &&
-        <span className="text-body text-error">
+        <span className="text-body text-danger">
           {error}
         </span>
       }

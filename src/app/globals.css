@@ -4,6 +4,10 @@
 
 @theme {
   /* Semantic */ 
+
+  --focus-ring-width: --spacing(0.5);
+  --focus-ring-offset: --spacing(0.5);
+
   --spacing-control-sm: --spacing(11);
   --spacing-control-md: --spacing(12);
   --spacing-control-lg: --spacing(13);
@@ -21,7 +25,9 @@
 
   --opacity-disabled: 40%;
 
-  --text-color-error: var(--color-red-200);
+  --color-focus-ring: var(--color-blue-500);
+  --color-focus-ring-danger: var(--color-red-500);
+  --text-color-danger: var(--color-red-200);
   --text-color-default: var(--color-neutral-100);
   --background-color-page: var(--color-neutral-900);
   --background-color-primary: var(--color-neutral-100);
@@ -38,10 +44,12 @@
   --border-color-secondary: var(--color-neutral-100);
   --border-color-secondary-hover: var(--color-neutral-200);
   --border-color-secondary-active: var(--color-neutral-300);
-  --background-color-danger: var(--color-red-500);
-  --background-color-danger-hover: var(--color-red-600);
-  --background-color-danger-active: var(--color-red-700);
-  --text-color-danger: var(--color-red-50);
+  --background-color-danger-muted: var(--color-red-50);
+  --background-color-danger-emphasis: var(--color-red-500);
+  --background-color-danger-emphasis-hover: var(--color-red-600);
+  --background-color-danger-emphasis-active: var(--color-red-700);
+  --text-color-danger-on-muted: var(--color-red-800);
+  --text-color-danger-on-emphasis: var(--color-red-50);
   --border-color-danger: var(--color-red-400);
   --border-color-danger-hover: var(--color-red-500);
   --border-color-danger-active: var(--color-red-600);
@@ -55,7 +63,7 @@
   --color-brand-black: var(--color-neutral-900);      /* was #00000D */
   --color-brand-light-blue: var(--color-neutral-100); /* was #CCDCFF */
   --color-pal-light-blue: var(--color-blue-300);      /* was #5F8EEF */
-  --color-pal-dark-blue: var(--color-blue-600);       /* was #1245AD */
+  --color-pal-dark-blue: var(--color-blue-600);       /* was #1245AD */ 
 
   /* Palette scales (from Figma "Portfolio - Personal Brand" variables) */
   --color-neutral-50: #f0f5ff;
@@ -138,6 +146,16 @@
 }
 
 @layer base {
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
   body, button {
     cursor: url('/cursors/UserCursor.png'), auto;
   }
@@ -288,18 +306,18 @@
   }
 
   .button--danger {
-    --background-color: var(--background-color-danger);
-    --color: var(--text-color-danger);
+    --background-color: var(--background-color-danger-emphasis);
+    --color: var(--text-color-danger-on-emphasis);
     --border-color: var(--border-color-danger);
 
     &:not([aria-disabled="true"]) {
       &:hover {
-        --background-color: var(--background-color-danger-hover);
+        --background-color: var(--background-color-danger-emphasis-hover);
         --border-color: var(--border-color-danger-hover);
       }
 
       &:active {
-        --background-color: var(--background-color-danger-active);
+        --background-color: var(--background-color-danger-emphasis-active);
         --border-color: var(--border-color-danger-active);
       }
     }
