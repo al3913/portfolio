@@ -1,7 +1,7 @@
 import ContactForm from '@/components/ContactForm';
 import ButtonPlayground from '@/components/ButtonPlayground';
 import InputPlayground from '@/components/InputPlayground';
-import Textarea from '@/components/Textarea';
+import TextareaPlayground from '@/components/TextareaPlayground';
 
 export default function Components() {
   return (
@@ -16,7 +16,7 @@ export default function Components() {
       </div>
       <div className="flex flex-col gap-4 items-start">
         <h2 className="type-headline text-neutral-100">Textarea</h2>
-        <Textarea label="Textarea" />
+        <TextareaPlayground />
       </div>
       <div className="flex flex-col gap-4">
         <h2 className="type-headline text-neutral-100">Contact Form</h2>
