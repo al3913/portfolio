@@ -45,7 +45,7 @@ export default function Button({
   return (
     <button
       {...props}
-      className={cn(`text-button button button--${variant} flex items-center justify-center`, className)}
+      className={cn(`type-button button button--${variant} flex items-center justify-center`, className)}
       type={type}
       data-icon-only={iconOnly || undefined}
       data-size={size}

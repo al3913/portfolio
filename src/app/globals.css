@@ -4,6 +4,10 @@
 
 @theme {
   /* Semantic */ 
+
+  --focus-ring-width: --spacing(0.5);
+  --focus-ring-offset: --spacing(0.5);
+
   --spacing-control-sm: --spacing(11);
   --spacing-control-md: --spacing(12);
   --spacing-control-lg: --spacing(13);
@@ -21,6 +25,9 @@
 
   --opacity-disabled: 40%;
 
+  --color-focus-ring: var(--color-blue-500);
+  --color-focus-ring-danger: var(--color-red-500);
+  --text-color-danger: var(--color-red-200);
   --text-color-default: var(--color-neutral-100);
   --background-color-page: var(--color-neutral-900);
   --background-color-primary: var(--color-neutral-100);
@@ -37,10 +44,12 @@
   --border-color-secondary: var(--color-neutral-100);
   --border-color-secondary-hover: var(--color-neutral-200);
   --border-color-secondary-active: var(--color-neutral-300);
-  --background-color-danger: var(--color-red-500);
-  --background-color-danger-hover: var(--color-red-600);
-  --background-color-danger-active: var(--color-red-700);
-  --text-color-danger: var(--color-red-50);
+  --background-color-danger-muted: var(--color-red-100);
+  --background-color-danger-emphasis: var(--color-red-500);
+  --background-color-danger-emphasis-hover: var(--color-red-600);
+  --background-color-danger-emphasis-active: var(--color-red-700);
+  --text-color-danger-on-muted: var(--color-red-800);
+  --text-color-danger-on-emphasis: var(--color-red-50);
   --border-color-danger: var(--color-red-400);
   --border-color-danger-hover: var(--color-red-500);
   --border-color-danger-active: var(--color-red-600);
@@ -54,7 +63,7 @@
   --color-brand-black: var(--color-neutral-900);      /* was #00000D */
   --color-brand-light-blue: var(--color-neutral-100); /* was #CCDCFF */
   --color-pal-light-blue: var(--color-blue-300);      /* was #5F8EEF */
-  --color-pal-dark-blue: var(--color-blue-600);       /* was #1245AD */
+  --color-pal-dark-blue: var(--color-blue-600);       /* was #1245AD */ 
 
   /* Palette scales (from Figma "Portfolio - Personal Brand" variables) */
   --color-neutral-50: #f0f5ff;
@@ -137,6 +146,16 @@
 }
 
 @layer base {
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
   body, button {
     cursor: url('/cursors/UserCursor.png'), auto;
   }
@@ -163,6 +182,56 @@
     --radius-control: var(--radius-control-lg);
   }
 
+}
+
+/* Typography styles. Also listed in src/lib/cn.ts so twMerge groups them. */
+@utility type-display {
+  font-family: var(--font-markl), monospace;
+  font-size: 48px;
+  line-height: 110%;
+  font-weight: 700;
+  font-feature-settings: "ss01";
+}
+
+@utility type-headline {
+  font-family: var(--font-markl), monospace;
+  font-size: 30px;
+  line-height: 120%;
+  font-weight: 700;
+  font-feature-settings: "ss01";
+  letter-spacing: 2%;
+}
+
+@utility type-title {
+  font-family: var(--font-markl), monospace;
+  font-size: 23px;
+  line-height: 130%;
+  font-weight: 700;
+  font-feature-settings: "ss01";
+  letter-spacing: 5%;
+}
+
+@utility type-body {
+  font-family: var(--font-ethos), sans-serif;
+  font-size: 18px;
+  line-height: 150%;
+  font-weight: 500;
+  letter-spacing: 1%;
+}
+
+@utility type-label {
+  font-family: var(--font-ethos), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 6%;
+}
+
+@utility type-button {
+  font-family: var(--font-markl), monospace;
+  font-size: 18px;
+  line-height: 150%;
+  font-weight: 700;
+  letter-spacing: 1%;
 }
 
 @layer components {
@@ -216,7 +285,6 @@
       opacity: var(--opacity-disabled);
       transform: none;
     }
-
 
     /* Icon-only buttons morph their icon into a spinner instead (see ButtonPlayground). */
     &[aria-busy="true"]:not([data-icon-only]){
@@ -287,70 +355,21 @@
   }
 
   .button--danger {
-    --background-color: var(--background-color-danger);
-    --color: var(--text-color-danger);
+    --background-color: var(--background-color-danger-emphasis);
+    --color: var(--text-color-danger-on-emphasis);
     --border-color: var(--border-color-danger);
 
     &:not([aria-disabled="true"]) {
       &:hover {
-        --background-color: var(--background-color-danger-hover);
+        --background-color: var(--background-color-danger-emphasis-hover);
         --border-color: var(--border-color-danger-hover);
       }
 
       &:active {
-        --background-color: var(--background-color-danger-active);
+        --background-color: var(--background-color-danger-emphasis-active);
         --border-color: var(--border-color-danger-active);
       }
     }
-  }
-
-  .text-display{
-    font-family: var(--font-markl), monospace;
-    font-size: 48px;
-    line-height: 110%;
-    font-weight: 700;
-    font-feature-settings: "ss01";
-  }
-
-  .text-headline{
-    font-family: var(--font-markl), monospace;
-    font-size: 30px;
-    line-height: 120%;
-    font-weight: 700;
-    font-feature-settings: "ss01";
-    letter-spacing: 2%;
-  }
-
-  .text-title{
-    font-family: var(--font-markl), monospace;
-    font-size: 23px;
-    line-height: 130%;
-    font-weight: 700;
-    font-feature-settings: "ss01";
-    letter-spacing: 5%;
-  }
-
-  .text-body{
-    font-family: var(--font-ethos), sans-serif;
-    font-size: 18px;
-    line-height: 150%;
-    font-weight: 500;
-    letter-spacing: 1%;
-  }
-
-  .text-label{
-    font-family: var(--font-ethos), sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 6%;
-  }
-
-  .text-button{
-    font-family: var(--font-markl), monospace;
-    font-size: 18px;
-    line-height: 150%;
-    font-weight: 700;
-    letter-spacing: 1%;
   }
 
   .typewriter{

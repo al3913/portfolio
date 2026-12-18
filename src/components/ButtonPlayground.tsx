@@ -9,7 +9,7 @@ export default function ButtonPlayground() {
   const [loading, setLoading] = useState(false);
   return (
     <>
-      <label className="flex gap-2 items-center text-neutral-100">
+      <label className="flex type-label gap-2 items-center text-neutral-100">
         Loading
         <input type="checkbox" checked={loading} onChange={(e) => setLoading(e.target.checked)} />
       </label>
