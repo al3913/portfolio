@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from '@/lib/cn'
 import { useId } from 'react';
 
-type InputProps = {
+type Props = {
   label: string;
   error?: string;
   size?: "sm" | "md" | "lg";
@@ -15,7 +15,7 @@ export default function Input({
   error,
   size = "sm",
   ...props
-}: InputProps) {
+}: Props) {
 
   const id = useId();
   const errorId = `${id}-error`;
