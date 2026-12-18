@@ -24,7 +24,7 @@ export default function Hero() {
         animate="animate"
       >
         <motion.div
-          className="text-display font-bold relative text-default text-[32px] md:text-[40px] lg:text-[48px] leading-[1.25] lg:leading-[64px]"
+          className="type-display font-bold relative text-default text-[32px] md:text-[40px] lg:text-[48px] leading-[1.25] lg:leading-[64px]"
           variants={staggerContainer}
         >
           <motion.p variants={fadeInUp} transition={defaultTransition}>
@@ -39,7 +39,7 @@ export default function Hero() {
       {/* Body Section */}
       <div className="relative w-full max-w-2xl">
         <motion.div
-          className="text-body relative text-default max-w-[589px]"
+          className="type-body relative text-default max-w-[589px]"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...defaultTransition, delay: 0.25 }}

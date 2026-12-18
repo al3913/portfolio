@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from '@/lib/cn'
+import { useId } from 'react';
 
 type InputProps = {
   label: string;
@@ -15,22 +16,29 @@ export default function Input({
   size = "sm",
   ...props
 }: InputProps) {
+
+  const id = useId();
+
   return (
-    <div className="flex flex-col gap-1">
-      <label className={cn("flex flex-col w-full text-label text-default gap-1")}>
+    <div className="flex flex-col gap-1 w-full">
+      <label className={cn("flex flex-col type-label text-default gap-1")}>
         {label}
         <input
           {...props}
+          id={id}
           className={cn(
-            "text-primary text-body bg-primary rounded-(--radius-control) h-(--control-h) px-(--padding-x)",
-            !!error && "text-red-900 bg-danger-muted border border-danger focus-visible:outline-focus-ring-danger")}
+            "text-primary type-body bg-primary border rounded-(--radius-control) h-(--control-h) px-(--padding-x) transition duration-500 motion-reduce:transition-none",
+            !!error && "text-red-900 bg-danger-muted border-danger focus-visible:outline-focus-ring-danger",
+            disabled && "opacity-disabled")}
           type={type}
           aria-disabled={disabled}
+          aria-invalid={!!error ? true : undefined}
+          aria-describedby={!!error ? `${id}-error` : undefined}
           data-size={size}
         />
       </label>
       {!!error &&
-        <span className="text-label text-danger">
+        <span id={`${id}-error`} className="type-label text-danger">
           {error}
         </span>
       }

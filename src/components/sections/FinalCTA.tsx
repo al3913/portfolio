@@ -17,7 +17,7 @@ export default function FinalCTA() {
       variants={fadeInUp}
       transition={defaultTransition}
     >
-      <div className="flex flex-col text-headline text-default items-center w-full">
+      <div className="flex flex-col type-headline text-default items-center w-full">
         <p>
           If you have a problem worth solving —
           <span className="font-black"> big, </span>
@@ -30,7 +30,7 @@ export default function FinalCTA() {
       </div>
       <a href="https://linkedin.com/in/andylin21" target="_blank" rel="noopener noreferrer" className="w-fit">
         <motion.button
-          className="bg-brand-light-blue px-[30px] py-[15px] rounded-[59.6px] text-button text-brand-black"
+          className="bg-brand-light-blue px-[30px] py-[15px] rounded-[59.6px] type-button text-brand-black"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.98 }}
           transition={{ type: "spring", stiffness: 400, damping: 17 }}

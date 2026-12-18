@@ -8,13 +8,13 @@ export default function InputPlayground() {
   const [hasError, setHasError] = useState(false);
   return (
     <>
-      <label className="flex gap-2 items-center text-neutral-100">
+      <label className="flex type-label gap-2 items-center text-neutral-100">
         Error
         <input type="checkbox" checked={hasError} onChange={(e) => setHasError(e.target.checked)} />
       </label>
       <div className="flex flex-col w-full gap-3">
         {sizes.map((size) => (
-          <Input key={"input" + size} label="Input" placeholder="Input" size={size} error={hasError ? "Error" : undefined} />
+          <Input required key={"input" + size} label="Input" placeholder="Input" size={size} error={hasError ? "Error" : undefined} />
         ))}
       </div>
     </>

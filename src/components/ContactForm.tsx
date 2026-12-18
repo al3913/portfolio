@@ -122,32 +122,8 @@ export default function ContactForm() {
 
   return (
     <form ref={form} noValidate onSubmit={handleSubmit} className="flex flex-col self-stretch items-start gap-2">
-      <label className="w-full text-neutral-100">
-        name
-        <input
-          className="text-neutral-900 bg-neutral-100 border border-neutral-500 rounded-2xl p-2 w-full transition duration-500 motion-reduce:transition-none disabled:opacity-40"
-          type="text" value={contact.name} name="name"
-          onChange={(e) => handleChange("name", e.currentTarget.value)}
-          placeholder="your name"
-          aria-invalid={errors["name"] ? true : undefined}
-          aria-describedby={errors["name"] ? `${id}-name` : undefined}
-          {...shared}
-        />
-      </label>
-      <span id={`${id}-name`} className="text-red-200">{errors["name"]}</span>
-      <label className="w-full text-neutral-100">
-        email
-        <input
-          className="text-neutral-900 bg-neutral-100 border border-neutral-500 rounded-2xl p-2 w-full transition duration-500 motion-reduce:transition-none disabled:opacity-40"
-          type="email" value={contact.email} name="email"
-          onChange={(e) => handleChange("email", e.currentTarget.value)}
-          placeholder="your@email.com"
-          aria-invalid={errors["email"] ? true : undefined}
-          aria-describedby={errors["email"] ? `${id}-email` : undefined}
-          {...shared}
-        />
-      </label>
-      <span id={`${id}-email`} className="text-red-200">{errors["email"]}</span>
+      <Input value={contact.name} name="name" onChange={(e) => handleChange("name", e.currentTarget.value)} label='name' placeholder='your name' error={errors["name"]} {...shared} />
+      <Input value={contact.email} name="email" onChange={(e) => handleChange("email", e.currentTarget.value)} label='email' placeholder='your email' error={errors["email"]} {...shared} />
       <label className="w-full text-neutral-100">
         message
         <textarea

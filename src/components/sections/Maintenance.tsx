@@ -27,10 +27,10 @@ export default function Maintenance({ className = '' }: MaintenanceProps) {
         className="flex flex-col gap-10 text-default text-center"
         data-node-id="228:115"
       >
-        <p className="text-display">
+        <p className="type-display">
           This page is taking a quick break <br className="hidden md:block"/> while I fix things up.
         </p>
-        <p className="text-body">
+        <p className="type-body">
           Back soon, and <span className="underline underline-offset-4">better</span>.
         </p>
       </div>

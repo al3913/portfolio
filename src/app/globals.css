@@ -184,6 +184,56 @@
 
 }
 
+/* Typography styles. Also listed in src/lib/cn.ts so twMerge groups them. */
+@utility type-display {
+  font-family: var(--font-markl), monospace;
+  font-size: 48px;
+  line-height: 110%;
+  font-weight: 700;
+  font-feature-settings: "ss01";
+}
+
+@utility type-headline {
+  font-family: var(--font-markl), monospace;
+  font-size: 30px;
+  line-height: 120%;
+  font-weight: 700;
+  font-feature-settings: "ss01";
+  letter-spacing: 2%;
+}
+
+@utility type-title {
+  font-family: var(--font-markl), monospace;
+  font-size: 23px;
+  line-height: 130%;
+  font-weight: 700;
+  font-feature-settings: "ss01";
+  letter-spacing: 5%;
+}
+
+@utility type-body {
+  font-family: var(--font-ethos), sans-serif;
+  font-size: 18px;
+  line-height: 150%;
+  font-weight: 500;
+  letter-spacing: 1%;
+}
+
+@utility type-label {
+  font-family: var(--font-ethos), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 6%;
+}
+
+@utility type-button {
+  font-family: var(--font-markl), monospace;
+  font-size: 18px;
+  line-height: 150%;
+  font-weight: 700;
+  letter-spacing: 1%;
+}
+
 @layer components {
 
   .button {
@@ -235,7 +285,6 @@
       opacity: var(--opacity-disabled);
       transform: none;
     }
-
 
     /* Icon-only buttons morph their icon into a spinner instead (see ButtonPlayground). */
     &[aria-busy="true"]:not([data-icon-only]){
@@ -321,55 +370,6 @@
         --border-color: var(--border-color-danger-active);
       }
     }
-  }
-
-  .text-display{
-    font-family: var(--font-markl), monospace;
-    font-size: 48px;
-    line-height: 110%;
-    font-weight: 700;
-    font-feature-settings: "ss01";
-  }
-
-  .text-headline{
-    font-family: var(--font-markl), monospace;
-    font-size: 30px;
-    line-height: 120%;
-    font-weight: 700;
-    font-feature-settings: "ss01";
-    letter-spacing: 2%;
-  }
-
-  .text-title{
-    font-family: var(--font-markl), monospace;
-    font-size: 23px;
-    line-height: 130%;
-    font-weight: 700;
-    font-feature-settings: "ss01";
-    letter-spacing: 5%;
-  }
-
-  .text-body{
-    font-family: var(--font-ethos), sans-serif;
-    font-size: 18px;
-    line-height: 150%;
-    font-weight: 500;
-    letter-spacing: 1%;
-  }
-
-  .text-label{
-    font-family: var(--font-ethos), sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 6%;
-  }
-
-  .text-button{
-    font-family: var(--font-markl), monospace;
-    font-size: 18px;
-    line-height: 150%;
-    font-weight: 700;
-    letter-spacing: 1%;
   }
 
   .typewriter{

@@ -27,10 +27,10 @@ export default function MobileWarning({ className = '' }: MaintenanceProps) {
         className="flex flex-col gap-3 text-default text-center"
         data-node-id="228:115"
       >
-        <p className="text-title">
+        <p className="type-title">
           {"I'm still iterating on this view right now"}
         </p>
-        <p className="text-label">
+        <p className="type-label">
           Checkout the view on a bigger screen 🙂
         </p>
       </div>
