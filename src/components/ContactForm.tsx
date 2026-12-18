@@ -4,6 +4,7 @@ import { useEffect, useId, useState, useRef, type SubmitEvent } from 'react';
 import { Send } from "@/icons/iconoir";
 import Button from './Button';
 import Input from './Input';
+import Textarea from './Textarea';
 
 type Contact = {
   name: string;
@@ -121,24 +122,13 @@ export default function ContactForm() {
   };
 
   return (
-    <form ref={form} noValidate onSubmit={handleSubmit} className="flex flex-col self-stretch items-start gap-2">
-      <Input value={contact.name} name="name" onChange={(e) => handleChange("name", e.currentTarget.value)} label='name' placeholder='your name' error={errors["name"]} {...shared} />
-      <Input type="email" value={contact.email} name="email" onChange={(e) => handleChange("email", e.currentTarget.value)} label='email' placeholder='your email' error={errors["email"]} {...shared} />
-      <label className="w-full text-neutral-100">
-        message
-        <textarea
-          className="text-neutral-900 bg-neutral-100 border border-neutral-500 rounded-2xl p-2 resize-none w-full transition duration-500 motion-reduce:transition-none disabled:opacity-40"
-          value={contact.message} name="message"
-          onChange={(e) => handleChange("message", e.currentTarget.value)}
-          placeholder="hey im pretty coool and I think you're pretty coool, lets chat!"
-          aria-invalid={errors["message"] ? true : undefined}
-          aria-describedby={errors["message"] ? `${id}-message` : undefined}
-          {...shared}
-        />
-      </label>
-      <span id={`${id}-message`} className="text-red-200">{errors["message"]}</span>
-
-      <div className="flex items-center gap-3">
+    <form ref={form} noValidate onSubmit={handleSubmit}>
+      <div className="flex flex-col self-stretch items-start gap-2">
+        <Input value={contact.name} name="name" onChange={(e) => handleChange("name", e.currentTarget.value)} label='name' placeholder='your name' error={errors["name"]} {...shared} />
+        <Input type="email" value={contact.email} name="email" onChange={(e) => handleChange("email", e.currentTarget.value)} label='email' placeholder='your email' error={errors["email"]} {...shared} />
+        <Textarea value={contact.message} name="message" onChange={(e) => handleChange("message", e.currentTarget.value)} label="message" placeholder="hey im pretty coool and I think you're pretty coool, lets chat!" error={errors["message"]} {...shared} />
+      </div>
+      <div className="flex items-center gap-3 mt-6">
         <Button
           type="submit"
           loading={pending}
