@@ -18,13 +18,13 @@ export default function Input({
 }: InputProps) {
 
   const id = useId();
+  const errorId = `${id}-error`;
 
   return (
     <div className="flex flex-col gap-1 w-full">
       <label className={cn("flex flex-col type-label text-default gap-1")}>
         {label}
         <input
-          {...props}
           id={id}
           className={cn(
             "text-primary type-body bg-primary border rounded-(--radius-control) h-(--control-h) px-(--padding-x) transition duration-500 motion-reduce:transition-none",
@@ -33,8 +33,9 @@ export default function Input({
           type={type}
           aria-disabled={disabled}
           aria-invalid={!!error ? true : undefined}
-          aria-describedby={!!error ? `${id}-error` : undefined}
+          aria-describedby={[props["aria-describedby"], error && errorId].filter(Boolean).join(" ") || undefined}
           data-size={size}
+          {...props}
         />
       </label>
       {!!error &&
